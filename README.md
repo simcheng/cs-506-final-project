@@ -259,6 +259,12 @@ So the honest number is: **about 28 in 100 trains the model flags actually run e
 - **Two clear groups in both periods:** under ~20 s (the doors never opened) and 30 s+ (a normal stop). The valley between them is 22–28 s. **25 s sits in the valley**, so we kept the October threshold.
 - **The left panel is spiky** (bars at 18, 24, 30 s): the old feed recorded most dwells in 6 s steps. [Fig. 1b](#fig-1b) shows when that changed.
 
+**Why this is significant:**
+
+![Dwell comparison](figures/final/fig1c_bue_vs_amory.png)
+
+- **Dwell times match express patterns:** express trains in the BU corridor typically operate from BU East to Harvard Ave. Dwell times at BU East follow approximately a normal distribution, while dwell times at Amory, a skipped stop, has a clear second peak < 25s. This greatly supports the correlation between < 25s dwell time and express trains.
+
 <a id="fig-1b"></a>
 
 ### Fig 1b: the feed changed how it times dwells
