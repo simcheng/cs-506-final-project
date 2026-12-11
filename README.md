@@ -26,6 +26,8 @@ make inputs
 make final
 ```
 
+The notebook is the supported final workflow. `src/` contains the October/November scripts, which `make legacy` runs separately.
+
 `make inputs` checks for `datasets/lamp/LAMP_RT_ALERTS.parquet` and one headway plus one light-rail travel-time CSV for Feb 2024, Oct 2024, Mar 2025, and Nov 2025. It searches the ArcGIS folders recursively. The notebook downloads LAMP daily files, the Red Sox schedule, and weather; these are cached in `datasets/performance/` and `datasets/external/`. It stops if any requested LAMP day other than the documented 2026-01-06 HTTP 403 source gap is missing. On macOS, LightGBM/XGBoost need `brew install libomp`.
 
 ## 2. Data collection

@@ -223,3 +223,6 @@ data_processed/data_cleaned/
 .venv/
 data_processed/final/data_cleaned/
 DS_Store
+.DS_Store
+/~/.cmuxterm/
+/src/~/.cmuxterm/

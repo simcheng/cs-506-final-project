@@ -1,11 +1,13 @@
 # CLAUDE.md
 
 CS 506 final project: predict which B line trains run express between Kenmore and Harvard Ave
-(the BU stops), using MBTA headway and travel-time data, Jan–Sep 2026. See README.md for setup.
+(the BU stops). The current final workflow uses MBTA LAMP data from Jan 2022 through Nov 16, 2026.
+`README.md` is the completed project report; `docs/final_checkin.md` is the draft source.
 
-## Pipeline
+## Legacy pipeline (October/November)
 
-Run from `src/` with `../.venv/bin/python`:
+These scripts are the earlier workflow. Run them from `src/` with `../.venv/bin/python` or use
+`make legacy` from the repository root:
 
 1. `extract.py`: raw CSVs in `datasets/` → `data_processed/data_cleaned/headways_bline.parquet`,
    `traveltimes_bline.parquet` (Green-B only, all B line stops).
@@ -17,13 +19,12 @@ Run from `src/` with `../.venv/bin/python`:
 6. `model.py`: `model_results.json` + `data_cleaned/model/` (predictions, importance, tree).
 7. `visualize_model.py`: `figures/fig8–fig12` + `figure_data/`. `audit_new_data.py`: `new_data_audit.json`.
 
-All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/common.py`.
+Legacy constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/common.py`.
 
-## Final (December): `notebooks/final_checkin.ipynb`, write-up `docs/final_checkin.md`
+## Current final workflow: `notebooks/final_checkin.ipynb`
 
-- All code is inline in the notebook (user's choice); outputs in `data_processed/final/`, `figures/final/`.
-  `src/` is the October/November pipeline and is left as is. Dev copies of the cells live in the
-  session scratchpad; the notebook is the deliverable.
+- The notebook is the supported final pipeline; its code is inline. Outputs go to
+  `data_processed/final/` and `figures/final/`. `src/` remains the legacy workflow above.
 - Data: LAMP Subway Performance daily files Jan 2022 – Nov 16, 2026 (alert archive ends 2026-11-17).
   Months Feb–May + Sep–Nov only (user dropped Dec/Jan), window 8:00–22:00 (fig 3).
 - Feed change: dwells were mostly in 6 s steps until Nov 2024, switched Dec 2024–Mar 2025, timed to
@@ -41,10 +42,11 @@ All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/commo
   weather (Open-Meteo). Forward selection kept temperature, rain and stops behind; Red Sox games,
   end-of-line lateness and snow were tested and dropped. No congestion feature (user: B line has
   its own tracks past BU). Fenway non-baseball events skipped (no complete public list).
-- Final model = 3-layer stack: test 27.8% precision, 51.0% recall (562 flagged, 156 caught of 306).
-  The user reports one model's precision and recall only (no LightGBM-vs-stack mixing).
+- Last recorded results are from before the rolling-fold update: the 3-layer stack had 27.8%
+  precision and 51.0% recall (562 flagged, 156 caught of 306). Regenerate outputs before presenting
+  these as current. Report one model's precision and recall without mixing models.
 
-## Model (November; set while the user was away, pending their review)
+## Legacy model (November)
 
 - Prediction time = when the train ARRIVES at the current stop. Dwell at that stop is not a
   feature (only known at departure, likely partly caused by the express call).
@@ -55,8 +57,8 @@ All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/commo
 
 - **Corridor**: Kenmore, Blandford St, BU East, BU Central, Amory St, Babcock St, Packard's Corner,
   Harvard Ave, both directions. direction_id 0 = West, 1 = East.
-- **Window**: keep trips whose whole corridor passage is between 6:00 and 22:00. Fig 5 is the
-  only figure that shows all hours (to justify the cut).
+- **Final modeling window**: 8:00–22:00, chosen from the all-hours analysis in Fig. 3. The legacy
+  pipeline uses a 6:00–22:00 window.
 - **Rolled through** a stop: dwell = departure − arrival < 25 s.
 - **Express run**: a train stops at a corridor stop (src stop), then rolls through at least
   **3 corridor stops** in a row (`MIN_SKIPPED`). 1–2 skips are mostly trains with nobody waiting,
@@ -94,4 +96,4 @@ All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/commo
 - When a definition (express, current stop, a denominator) is ambiguous, ask in plain words with
   a concrete example before building on it. Don't invent thresholds.
 - Figure titles must stay true to the current data. Re-check them after any definition change.
-- The user writes the check-in write-up themselves.
+- The root README is the completed project report; `docs/final_checkin.md` is retained as the draft.
