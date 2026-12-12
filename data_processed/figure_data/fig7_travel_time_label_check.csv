@@ -1,0 +1,5 @@
+direction,train_type,trips,p5_minutes,p25_minutes,p50_minutes,p75_minutes,p95_minutes
+West,normal,21308,11.1,12.53,13.68,14.93,17.37
+West,express,1027,9.6,11.62,12.9,14.32,16.74
+East,normal,21571,11.72,13.3,14.42,15.77,18.21
+East,express,667,10.48,11.9,13.02,14.21,16.12

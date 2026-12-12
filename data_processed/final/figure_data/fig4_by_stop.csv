@@ -1,0 +1,11 @@
+direction,corridor_idx,stop,stopped,express,express_pct
+Westbound,0,Kenmore,25631,96,0.375
+Westbound,1,Blandford St,25222,41,0.163
+Westbound,2,BU East,25146,679,2.7
+Westbound,3,BU Central,24317,393,1.616
+Westbound,4,Amory St,24206,1,0.004
+Eastbound,0,Harvard Ave,25091,287,1.144
+Eastbound,1,Packard's Cnr,24760,299,1.208
+Eastbound,2,Babcock St,20618,25,0.121
+Eastbound,3,Amory St,19540,6,0.031
+Eastbound,4,BU Central,23898,0,0.0

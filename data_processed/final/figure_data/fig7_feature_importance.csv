@@ -1,0 +1,11 @@
+feature,ap_drop_points
+weekend,0.033
+delay_alert,0.051
+temp_c,0.439
+rain_mm,1.17
+sched_dev_min,1.533
+hour,2.155
+behind_stops,8.982
+front_gap_min,13.65
+behind_eta_min,18.385
+stop,20.507

@@ -1,0 +1,5 @@
+month,arcgis_trip_stops,lamp_trip_stops,matched,same_arrival_pct,same_departure_pct,same_rolled_through_pct
+2024-02,35740,35814,35740,100.0,99.96,99.96
+2024-10,63448,63775,63448,99.99,99.86,99.93
+2025-03,61121,61121,61121,100.0,99.96,99.97
+2025-11,53845,53819,53788,100.0,99.95,99.98

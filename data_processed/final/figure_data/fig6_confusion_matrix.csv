@@ -1,0 +1,5 @@
+actual,predicted,trains,share_of_actual_pct
+normal,normal,40981,99.02
+normal,express,406,0.98
+express,normal,150,49.02
+express,express,156,50.98
